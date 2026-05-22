@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyTranslate</title>
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='favicon.svg') }}" alt="EasyTranslate Logo" class="logo-img">
+                    <h1><span class="text-easy">Easy</span><span class="text-translate">Translate</span></h1>
+                </div>
+                <div class="tagline">Easy Today, Everywhere</div>
+            </div>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Main Translation Interface -->
+        <main class="translator-box">
+            
+            <!-- Source Language Panel -->
+            <div class="panel source-panel">
+                <div class="controls-row">
+                    <select id="source-lang" class="lang-select">
+                        <option value="auto">Auto Detect</option>
+                        <!-- Languages will be populated via JS -->
+                    </select>
+                    <div class="action-buttons">
+                        <button id="clear-btn" class="icon-btn" title="Clear Text"><i class="fa-solid fa-eraser"></i></button>
+                        <button id="mic-btn" class="icon-btn" title="Voice Input"><i class="fa-solid fa-microphone"></i></button>
+                    </div>
+                </div>
+                <div class="textarea-wrapper">
+                    <textarea id="source-text" placeholder="Enter text to translate..." spellcheck="false"></textarea>
+                    <div class="char-count"><span id="char-current">0</span> / 5000</div>
+                </div>
+            </div>
+
+            <!-- Swap Button in Middle -->
+            <div class="swap-wrapper">
+                <button id="swap-lang-btn" class="icon-btn swap-btn" title="Swap Languages">
+                    <i class="fa-solid fa-right-left"></i>
+                </button>
+            </div>
+
+            <!-- Target Language Panel -->
+            <div class="panel target-panel">
+                <div class="controls-row">
+                    <select id="target-lang" class="lang-select">
+                        <!-- Languages will be populated via JS -->
+                    </select>
+                    <div class="action-buttons">
+                        <button id="copy-btn" class="icon-btn" title="Copy Translation"><i class="fa-regular fa-copy"></i></button>
+                        <button id="tts-btn" class="icon-btn" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                </div>
+                <div class="textarea-wrapper">
+                    <!-- Loading Skeleton Overlay -->
+                    <div id="loading-spinner" class="spinner-overlay hidden">
+                        <div class="skeleton-text"></div>
+                    </div>
+                    <textarea id="target-text" placeholder="Translation will appear here..." readonly spellcheck="false"></textarea>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Translate Action -->
+        <div class="action-bar">
+            <button id="translate-btn" class="primary-btn">
+                <span>Translate</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+
+        <!-- Translation History -->
+        <section class="history-section">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Translations</h3>
+                <button id="clear-history-btn" class="text-btn">Clear All</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <!-- History items populated via JS -->
+            </ul>
+        </section>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

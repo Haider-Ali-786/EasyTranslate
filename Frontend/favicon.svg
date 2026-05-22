@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs>
+        <clipPath id="roundRect">
+            <rect width="512" height="512" rx="120" />
+        </clipPath>
+    </defs>
+    
+    <g clip-path="url(#roundRect)">
+        <!-- Right side (Blue) -->
+        <rect width="512" height="512" fill="#4f46e5" />
+        
+        <!-- Left side (Purple with wave) -->
+        <path d="M0,0 L256,0 C180,170 330,340 256,512 L0,512 Z" fill="#8b5cf6" />
+    </g>
+    
+    <!-- Text A -->
+    <text x="190" y="320" font-family="Arial, sans-serif" font-size="180" font-weight="bold" fill="white" text-anchor="middle">A</text>
+    
+    <!-- Text 文 -->
+    <text x="340" y="310" font-family="Arial, sans-serif" font-size="150" font-weight="bold" fill="white" text-anchor="middle">文</text>
+    
+    <!-- Top Arrow -->
+    <path d="M 180 180 C 220 130 300 130 330 180" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" />
+    <path d="M 290 150 L 345 190 L 300 200 Z" fill="white" />
+    
+    <!-- Bottom Arrow -->
+    <path d="M 330 350 C 290 400 210 400 180 350" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" />
+    <path d="M 220 380 L 165 340 L 210 330 Z" fill="white" />
+</svg>
